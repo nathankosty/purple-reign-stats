@@ -62,10 +62,6 @@ const SUPERSTAR_GROWTH = 5;
 const STAR_OVR = 78;
 const STAR_GROWTH = 3;
 
-// Players the captain names as X-Factors regardless of the numbers. Some of
-// what makes a player great never shows up in the event log.
-export const NAMED_X_FACTORS = new Set(['Jack']);
-
 export const DEV_TRAITS: { trait: DevTrait; meaning: string }[] = [
   {
     trait: 'X-Factor',
@@ -483,9 +479,8 @@ export function computeRatings(
     const rising = (bar: number) => growth !== null && growth >= bar;
     // Like a Madden rookie, a newer player's trait stays Hidden until there are
     // enough rated games to judge, however high the overall.
-    const devTrait: DevTrait = NAMED_X_FACTORS.has(player)
-      ? 'X-Factor'
-      : growth === null
+    const devTrait: DevTrait =
+      growth === null
         ? 'Hidden'
         : latest.ovr >= X_FACTOR_OVR
           ? 'X-Factor'
